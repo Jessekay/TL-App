@@ -1,9 +1,19 @@
-export default function Todolist() {
+import TodoItem from "./ToDoItem"
+
+export default function Todolist({todos, toggleToDo, deleteTodo}) {
   return (
-    <>
-      <ul>
-        <li></li>
-      </ul>
-    </>
+    <ul className="list">
+      {todos.length === 0}
+      {todos.map(todo => {
+        return (
+          <TodoItem
+            {...todo}
+            key={todo.id}
+            toggleToDo={toggleToDo}
+            deleteTodo={deleteTodo}
+          />
+        )
+      })}
+    </ul>
   )
 }
