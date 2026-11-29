@@ -1,15 +1,30 @@
 import { CirclePlus } from 'lucide-react'
-
+import TodoItem from './components/ToDoItem'
+import { useState } from 'react'
 
 function App() {
+
+  const [text, setText] = useState("")
+  const [todos, setTodos] = useState([])
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    if (text.trim() === "") return
+
+    setTodos([...todos, { id: Date.now(), text: text.trim() }])
+    setText("")
+  }
+
   return (
     <>
       <h1 className="flex justify-center text-9xl font-semibold text-gray-300 p-4">todos</h1>
 
 
-      <form className="flex justify-center p-8" onSubmit={(e) => e.preventDefault()}>
+      <form className="flex justify-center p-8" onSubmit={handleSubmit}>
         <div className="relative w-[50%]">
           <input type="text" placeholder="Add todos..."
+                 value={text}
+                 onChange={(e) => setText(e.target.value)}
                  className="flex rounded-full p-7 pr-16 w-full h-14 inset-shadow-sm shadow"
                  />
 
@@ -19,7 +34,12 @@ function App() {
           </button>
         </div>
       </form>
-      
+
+      {
+        todos.map((todo) => (
+          <TodoItem key={todo.id} text={todo.text}/>
+        ))
+      }
     </>
   )
 }
