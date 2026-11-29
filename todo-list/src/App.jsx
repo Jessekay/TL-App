@@ -1,11 +1,16 @@
 import { CirclePlus } from 'lucide-react'
 import TodoItem from './components/ToDoItem'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
-function App() {
-
+function App(props) {
+  props.onSubmit
   const [text, setText] = useState("")
-  const [todos, setTodos] = useState([])
+  const [todos, setTodos] = useState(() =>{
+    const localValue = localStorage.getItem("Items")
+    if (localValue == null) return []
+
+    JSON.parse(localValue)
+  })
 
   function handleSubmit(e) {
     e.preventDefault()
